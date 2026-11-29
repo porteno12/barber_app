@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('שירותים')}"></head>
+<body class="barber">
+
+<header th:replace="~{layout :: barberBar(${tab})}"></header>
+
+<main>
+    <h1>שירותים</h1>
+    <th:block th:replace="~{layout :: notices}"></th:block>
+
+    <section class="panel" aria-labelledby="list-title">
+        <h2 id="list-title">מה הלקוחות יכולים להזמין</h2>
+        <p class="section-help">שינוי של משך או מחיר חל רק על תורים חדשים.</p>
+
+        <ul class="service-rows">
+            <li th:each="s : ${services}">
+                <form method="post" th:action="@{/barber/services}" class="service-form"
+                      th:id="|svc-${s.id()}|">
+                    <input type="hidden" name="id" th:value="${s.id()}">
+                    <div class="field field-grow">
+                        <label th:for="|name-${s.id()}|">שם</label>
+                        <input th:id="|name-${s.id()}|" name="name" type="text" maxlength="40" required
+                               th:value="${s.name()}">
+                    </div>
+                    <div class="field field-num">
+                        <label th:for="|dur-${s.id()}|">דקות</label>
+                        <input th:id="|dur-${s.id()}|" name="durationMinutes" type="number" inputmode="numeric"
+                               min="5" max="480" step="5" required th:value="${s.durationMinutes()}">
+                    </div>
+                    <div class="field field-num">
+                        <label th:for="|price-${s.id()}|">מחיר ₪</label>
+                        <input th:id="|price-${s.id()}|" name="price" type="number" inputmode="numeric"
+                               min="0" max="100000" required th:value="${s.price()}">
+                    </div>
+                    <div class="service-actions">
+                        <button type="submit" class="btn btn-secondary">שמירה</button>
+                        <button type="submit" class="btn btn-ghost-danger" th:form="|del-${s.id()}|"
+                                th:disabled="${services.size() == 1}"
+                                th:attr="aria-label=|הסרת ${s.name()}|">הסרה</button>
+                    </div>
+                </form>
+                <form method="post" th:action="@{/barber/services/delete}" th:id="|del-${s.id()}|"
+                      th:attr="data-confirm=|להסיר את השירות ״${s.name()}״?|" data-yes="כן, להסיר" data-no="להשאיר">
+                    <input type="hidden" name="id" th:value="${s.id()}">
+                </form>
+            </li>
+        </ul>
+    </section>
+
+    <section class="panel" aria-labelledby="new-title">
+        <h2 id="new-title">שירות חדש</h2>
+        <form method="post" th:action="@{/barber/services}" class="service-form">
+            <div class="field field-grow">
+                <label for="new-name">שם</label>
+                <input id="new-name" name="name" type="text" maxlength="40" required>
+            </div>
+            <div class="field field-num">
+                <label for="new-dur">דקות</label>
+                <input id="new-dur" name="durationMinutes" type="number" inputmode="numeric" min="5" max="480"
+                       step="5" value="30" required>
+            </div>
+            <div class="field field-num">
+                <label for="new-price">מחיר ₪</label>
+                <input id="new-price" name="price" type="number" inputmode="numeric" min="0" max="100000" required>
+            </div>
+            <div class="service-actions">
+                <button type="submit" class="btn btn-primary">הוספת שירות</button>
+            </div>
+        </form>
+    </section>
+</main>
+
+<footer th:replace="~{layout :: footer}"></footer>
+
+<th:block th:replace="~{layout :: confirmDialog}"></th:block>
+</body>
+</html>

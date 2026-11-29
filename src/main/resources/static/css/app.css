@@ -1,0 +1,1777 @@
+/* ---------- Text font (self-hosted IBM Plex Sans Hebrew) ---------- */
+
+@font-face {
+  font-family: "Plex Hebrew";
+  src: url("../fonts/plex-hebrew-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: "Plex Hebrew";
+  src: url("../fonts/plex-hebrew-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+  unicode-range: U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: "Plex Hebrew";
+  src: url("../fonts/plex-hebrew-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: "Plex Hebrew";
+  src: url("../fonts/plex-latin-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2013-2014, U+2018-201D, U+2026;
+}
+@font-face {
+  font-family: "Plex Hebrew";
+  src: url("../fonts/plex-latin-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2013-2014, U+2018-201D, U+2026;
+}
+@font-face {
+  font-family: "Plex Hebrew";
+  src: url("../fonts/plex-latin-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2013-2014, U+2018-201D, U+2026;
+}
+
+/* ---------- Tokens ---------- */
+
+:root {
+  /* Neutrals, tinted toward the blue of the barber pole */
+  --paper: oklch(0.972 0.01 265);
+  --surface: oklch(0.997 0.002 265);
+  --sunken: oklch(0.948 0.014 265);
+  --ink: oklch(0.2 0.035 265);
+  --muted: oklch(0.45 0.03 265);
+  --line: oklch(0.9 0.014 265);
+  --line-strong: oklch(0.76 0.022 265);
+
+  /* The dark band at the top of every page */
+  --masthead: oklch(0.16 0.04 268);
+  --on-dark: oklch(0.98 0.004 265);
+  --on-dark-muted: oklch(0.8 0.025 265);
+  --on-dark-accent: oklch(0.84 0.1 240);
+
+  /* Barber-pole blue is the colour for "chosen" and for links; pole red joins it in the brand gradient */
+  --accent: oklch(0.52 0.21 262);
+  --accent-deep: oklch(0.44 0.2 264);
+  --accent-soft: oklch(0.955 0.03 262);
+  --on-accent: oklch(0.99 0.005 265);
+  --hot: oklch(0.6 0.23 18);
+  --brand: linear-gradient(115deg, oklch(0.57 0.23 12), oklch(0.5 0.23 300) 48%, oklch(0.52 0.21 262));
+  --glow: color-mix(in oklch, var(--accent) 34%, transparent);
+
+  --danger: oklch(0.5 0.19 27);
+  --danger-deep: oklch(0.42 0.17 27);
+  --danger-soft: oklch(0.95 0.03 27);
+
+  --radius: 12px;
+  --radius-lg: 18px;
+  --shadow: 0 1px 2px oklch(0.3 0.1 265 / 0.05), 0 10px 30px oklch(0.3 0.1 265 / 0.08);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+
+  /* Width of the page column */
+  --col: 42rem;
+  --z-sticky: 10;
+}
+
+/* ---------- Base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Plex Hebrew", "Arial Hebrew", "Noto Sans Hebrew", system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+p,
+ul,
+dl,
+dd,
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+fieldset {
+  border: 0;
+  min-inline-size: 0;
+}
+
+h1,
+h2 {
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(1.75rem, 1.5rem + 1.2vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--accent-deep);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+input,
+button {
+  font: inherit;
+  color: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+main {
+  inline-size: min(100% - 2.5rem, var(--col));
+  margin-inline: auto;
+}
+
+/* ---------- Icons ---------- */
+
+.icon {
+  flex: none;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+
+.icon .mustache,
+.icon .cal-dot,
+.icon .list-dot {
+  fill: currentColor;
+  stroke: none;
+}
+
+/* Scissors: the two blades turn around the point where they cross. */
+.icon-scissors .blade-a,
+.icon-scissors .blade-b {
+  transform-origin: 12.7px 12px;
+}
+
+.icon-clock .hand-hour,
+.icon-clock .hand-minute,
+.icon-sun .sun-rays {
+  transform-origin: 12px 12px;
+}
+
+.icon-mustache .mustache,
+.icon-person .person-head,
+.icon-calendar .cal-dot,
+.icon-phone,
+.icon-lock .lock-shackle {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* ---------- Icon tiles ---------- */
+
+.tile {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.tile .icon {
+  inline-size: 1.375rem;
+  block-size: 1.375rem;
+}
+
+.tile-small {
+  inline-size: 2rem;
+  block-size: 2rem;
+}
+
+.tile-small .icon {
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+}
+
+/* A step's tile lights up in the brand colours once the step is answered. */
+.step:has(input[type="radio"]:checked) .tile,
+.step:has(#name:not(:placeholder-shown)):has(#phone:not(:placeholder-shown)) .tile {
+  background: var(--brand);
+  color: var(--on-accent);
+  box-shadow: 0 6px 16px var(--glow);
+  animation: pop 320ms var(--ease-out);
+}
+
+/* Each icon moves once when its step arrives, then rests. */
+.step .icon-clock .hand-minute {
+  animation: turn 1.2s var(--ease-out) 500ms 1 both;
+}
+
+.step .icon-calendar .cal-dot {
+  animation: blink 900ms var(--ease-out) 500ms 2;
+}
+
+.service:has(input:checked) .blade-a {
+  animation: snip-a 1.4s var(--ease-out) 1;
+}
+
+.service:has(input:checked) .blade-b {
+  animation: snip-b 1.4s var(--ease-out) 1;
+}
+
+@keyframes snip-a {
+  0%,
+  45%,
+  100% {
+    transform: rotate(0deg);
+  }
+  15% {
+    transform: rotate(11deg);
+  }
+  30% {
+    transform: rotate(-2deg);
+  }
+}
+
+@keyframes snip-b {
+  0%,
+  45%,
+  100% {
+    transform: rotate(0deg);
+  }
+  15% {
+    transform: rotate(-11deg);
+  }
+  30% {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes turn {
+  from {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.2;
+    transform: scale(0.7);
+  }
+}
+
+/* ---------- Masthead ---------- */
+
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--space-5);
+  padding-block: var(--space-4) var(--space-6);
+  padding-inline: max(1.25rem, (100% - var(--col)) / 2);
+  background: var(--masthead);
+  color: var(--on-dark);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Two soft lights, pole red and pole blue, drift slowly behind the title. */
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inline-size: 34rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.55;
+  animation: drift 16s ease-in-out infinite alternate;
+}
+
+.hero::before {
+  inset-block-start: -22rem;
+  inset-inline-start: -8rem;
+  background: oklch(0.5 0.24 265);
+}
+
+.hero::after {
+  inset-block-end: -26rem;
+  inset-inline-end: -6rem;
+  background: oklch(0.52 0.24 12);
+  animation-duration: 21s;
+  animation-direction: alternate-reverse;
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(-6rem, 0, 0) scale(0.9);
+  }
+  to {
+    transform: translate3d(6rem, 2rem, 0) scale(1.15);
+  }
+}
+
+.hero-text {
+  display: grid;
+  gap: var(--space-2);
+  animation: rise 420ms var(--ease-out) both;
+}
+
+/* The shop's name sits on its own line, like a letterhead. */
+.hero .shop {
+  justify-self: start;
+  margin-block-end: var(--space-4);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero .shop span {
+  background: linear-gradient(90deg, oklch(0.82 0.13 240), oklch(0.98 0.004 265) 50%, oklch(0.78 0.16 15));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-sub {
+  color: var(--on-dark-muted);
+  max-inline-size: 40ch;
+  text-wrap: pretty;
+}
+
+/* Where the customer is in the booking: each part fills in as it is answered. */
+.progress {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  list-style: none;
+  max-inline-size: 26rem;
+}
+
+.progress li {
+  position: relative;
+  padding-block-start: var(--space-2);
+  border-block-start: 3px solid oklch(1 0 0 / 0.16);
+  border-radius: 2px;
+  color: var(--on-dark-muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  transition: color 300ms var(--ease-out);
+}
+
+.progress li::before {
+  content: "";
+  position: absolute;
+  inset: -3px 0 auto;
+  block-size: 3px;
+  border-radius: 2px;
+  background: linear-gradient(270deg, oklch(0.7 0.19 245), oklch(0.68 0.21 10));
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 500ms var(--ease-out);
+}
+
+body:has(input[name="serviceId"]:checked) .progress li:nth-child(1),
+body:has(input[name="date"]:checked) .progress li:nth-child(2),
+body:has(input[name="time"]:checked) .progress li:nth-child(3),
+body:has(#name:not(:placeholder-shown)):has(#phone:not(:placeholder-shown)) .progress li:nth-child(4) {
+  color: var(--on-dark);
+}
+
+body:has(input[name="serviceId"]:checked) .progress li:nth-child(1)::before,
+body:has(input[name="date"]:checked) .progress li:nth-child(2)::before,
+body:has(input[name="time"]:checked) .progress li:nth-child(3)::before,
+body:has(#name:not(:placeholder-shown)):has(#phone:not(:placeholder-shown)) .progress li:nth-child(4)::before {
+  transform: scaleX(1);
+}
+
+/* ---------- Illustrations ---------- */
+
+.art {
+  flex: none;
+  display: block;
+  block-size: 9.5rem;
+  inline-size: auto;
+  overflow: visible;
+  animation: art-in 600ms var(--ease-out) 120ms both;
+}
+
+@keyframes art-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+}
+
+/* The barber pole: its stripes climb without end, as on the street. */
+.art-pole .stripes {
+  animation: climb 2.6s linear infinite;
+}
+
+@keyframes climb {
+  to {
+    transform: translateY(-58.6px);
+  }
+}
+
+.art-pole .halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: breathe 4s ease-in-out infinite alternate;
+}
+
+@keyframes breathe {
+  from {
+    opacity: 0.35;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 0.6;
+    transform: scale(1.06);
+  }
+}
+
+/* Booked: the ring and the tick draw themselves once. */
+.art-done .ring {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: draw 700ms var(--ease-out) 200ms forwards;
+}
+
+.art-done .tick {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: draw 450ms var(--ease-out) 750ms forwards;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (max-width: 30rem) {
+  .art {
+    block-size: 7rem;
+  }
+
+  /* Keep a service's name on one line on a narrow phone. */
+  .service,
+  .service-meta {
+    gap: var(--space-2);
+  }
+
+  .service-name {
+    white-space: nowrap;
+  }
+}
+
+/* ---------- Panels ---------- */
+
+.panel {
+  padding: var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.customer main {
+  padding-block: var(--space-5) var(--space-6);
+}
+
+.booking,
+.receipt,
+.login {
+  display: grid;
+  /* minmax(0, ...) stops the scrolling day strip from widening the column. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+/* Panels arrive one after another. */
+.customer .panel {
+  animation: rise 480ms var(--ease-out) both;
+}
+
+.customer .panel:nth-of-type(1) { animation-delay: 120ms; }
+.customer .panel:nth-of-type(2) { animation-delay: 190ms; }
+.customer .panel:nth-of-type(3) { animation-delay: 260ms; }
+.customer .panel:nth-of-type(4) { animation-delay: 330ms; }
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* ---------- Booking steps ---------- */
+
+.step h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-block-end: var(--space-4);
+}
+
+/* An option's own input is visually hidden; the label carries every state. */
+.service input,
+.day input,
+.slot input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Services */
+
+.services {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.service {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-block-size: 4rem;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out),
+    transform 160ms var(--ease-out);
+}
+
+.service-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out),
+    transform 260ms var(--ease-out);
+}
+
+.service-name {
+  flex: 1;
+  font-weight: 500;
+}
+
+.service-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  white-space: nowrap;
+}
+
+.chip {
+  padding: 0.125rem var(--space-2);
+  border-radius: 999px;
+  background: var(--sunken);
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.price {
+  min-inline-size: 3ch;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  text-align: end;
+}
+
+.service:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.service:has(input:checked) .service-icon {
+  background: var(--brand);
+  color: var(--on-accent);
+  transform: scale(1.06);
+}
+
+.service:has(input:checked) .chip {
+  background: var(--surface);
+  color: var(--accent-deep);
+}
+
+.service:has(input:focus-visible),
+.day:has(input:focus-visible),
+.slot:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Days: a horizontal strip that scrolls */
+
+.days {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--space-5);
+  margin-inline: calc(var(--space-5) * -1);
+  padding: 4px var(--space-5) var(--space-3);
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+.day {
+  position: relative;
+  flex: none;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 1px;
+  inline-size: 4.25rem;
+  block-size: 5.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  cursor: pointer;
+  scroll-snap-align: start;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out),
+    color 160ms var(--ease-out), transform 160ms var(--ease-out);
+}
+
+.day-week,
+.day-month {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.day-num {
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.day.is-closed {
+  border-style: dashed;
+  background: transparent;
+  cursor: not-allowed;
+}
+
+.day.is-closed .day-num {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.day:has(input:checked) {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 8px 18px var(--glow);
+  animation: pop 260ms var(--ease-out);
+}
+
+.day:has(input:checked) .day-week,
+.day:has(input:checked) .day-month {
+  color: oklch(1 0 0 / 0.82);
+}
+
+/* Times */
+
+.slots-host {
+  min-block-size: 3.25rem;
+  transition: opacity 160ms var(--ease-out);
+}
+
+.slots-host.is-loading {
+  opacity: 0.45;
+}
+
+.slots-wrap {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.slot-group-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-block-end: var(--space-2);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.slot-group-title .icon {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+
+.slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(4.75rem, 1fr));
+  gap: var(--space-2);
+}
+
+.slot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  block-size: 3rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-weight: 500;
+  cursor: pointer;
+  animation: slot-in 280ms var(--ease-out) both;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out),
+    color 160ms var(--ease-out), transform 160ms var(--ease-out);
+}
+
+/* Free times ripple in. */
+.slot:nth-child(2) { animation-delay: 25ms; }
+.slot:nth-child(3) { animation-delay: 50ms; }
+.slot:nth-child(4) { animation-delay: 75ms; }
+.slot:nth-child(5) { animation-delay: 100ms; }
+.slot:nth-child(6) { animation-delay: 125ms; }
+.slot:nth-child(7) { animation-delay: 150ms; }
+.slot:nth-child(8) { animation-delay: 175ms; }
+.slot:nth-child(n + 9) { animation-delay: 200ms; }
+
+@keyframes slot-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.95);
+  }
+}
+
+.slot:has(input:checked) {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 8px 18px var(--glow);
+  animation: pop 260ms var(--ease-out);
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.9);
+  }
+}
+
+.service:active,
+.day:not(.is-closed):active,
+.slot:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) {
+  .service:not(:has(input:checked)):hover {
+    border-color: var(--line-strong);
+    background: var(--sunken);
+  }
+
+  .day:not(.is-closed):not(:has(input:checked)):hover,
+  .slot:not(:has(input:checked)):hover {
+    border-color: var(--accent);
+    color: var(--accent-deep);
+    transform: translateY(-2px);
+  }
+}
+
+.hint {
+  color: var(--muted);
+}
+
+.hint.is-problem {
+  color: var(--danger);
+}
+
+/* ---------- Fields ---------- */
+
+.fields {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.field {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.field label,
+.pair-title {
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.field label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+input[type="text"],
+input[type="tel"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+input[type="time"] {
+  inline-size: 100%;
+  min-block-size: 3rem;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+}
+
+input[dir="ltr"] {
+  text-align: right;
+}
+
+input:hover:not(:disabled) {
+  border-color: var(--line-strong);
+}
+
+input:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  border-radius: var(--radius);
+  box-shadow: 0 0 0 4px color-mix(in oklch, var(--accent) 22%, transparent);
+}
+
+input[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+input:disabled {
+  background: var(--sunken);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.field-help {
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.field-error {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--danger);
+}
+
+.field-error:not([hidden]) {
+  animation: shake 320ms var(--ease-out);
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  30% {
+    transform: translateX(-5px);
+  }
+  65% {
+    transform: translateX(4px);
+  }
+}
+
+.step > .field-error {
+  margin-block-start: var(--space-3);
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-block-size: 2.75rem;
+  padding: 0 var(--space-4);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: transparent;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out),
+    color 160ms var(--ease-out), box-shadow 160ms var(--ease-out), transform 160ms var(--ease-out);
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn:focus-visible {
+  border-radius: var(--radius);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn .icon {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  transition: transform 200ms var(--ease-out);
+}
+
+.btn-primary {
+  min-block-size: 3.25rem;
+  padding-inline: var(--space-5);
+  background: var(--brand);
+  background-size: 160% 100%;
+  background-position: 0% 50%;
+  color: var(--on-accent);
+  font-weight: 700;
+  box-shadow: 0 8px 22px var(--glow);
+  transition: background-position 400ms var(--ease-out), box-shadow 200ms var(--ease-out),
+    transform 160ms var(--ease-out);
+}
+
+.btn-primary .icon {
+  stroke-width: 2;
+}
+
+.btn-secondary {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn-ghost {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.btn-ghost-danger {
+  border-color: var(--line-strong);
+  color: var(--danger);
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: var(--on-accent);
+}
+
+.btn-call {
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+}
+
+.btn-quiet {
+  min-block-size: 2.5rem;
+  padding-inline: var(--space-3);
+  color: var(--muted);
+}
+
+@media (hover: hover) {
+  .btn-primary:hover:not(:disabled) {
+    background-position: 100% 50%;
+    color: var(--on-accent);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px var(--glow);
+  }
+
+  /* In right-to-left reading the arrow points left, so "forward" nudges left. */
+  .btn:hover:not(:disabled) .icon-arrow {
+    transform: translateX(-4px);
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .btn-ghost:hover:not(:disabled) {
+    border-color: var(--accent);
+    color: var(--accent-deep);
+    transform: translateY(-2px);
+    color: var(--ink);
+  }
+
+  .btn-ghost-danger:hover:not(:disabled) {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+  }
+
+  .btn-danger:hover:not(:disabled) {
+    background: var(--danger-deep);
+  }
+
+  .btn-call:hover {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .btn-quiet:hover {
+    color: var(--ink);
+    background: var(--sunken);
+  }
+}
+
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+/* ---------- Sticky confirm bar ---------- */
+
+.confirm-bar {
+  position: sticky;
+  inset-block-end: 0;
+  z-index: var(--z-sticky);
+  display: grid;
+  gap: var(--space-3);
+  margin-inline: -1.25rem;
+  padding: var(--space-3) 1.25rem calc(var(--space-4) + env(safe-area-inset-bottom));
+  border-start-start-radius: var(--radius-lg);
+  border-start-end-radius: var(--radius-lg);
+  background: var(--surface);
+  border-block-start: 1px solid var(--line);
+  box-shadow: 0 -8px 24px oklch(0.2 0.012 250 / 0.07);
+}
+
+.confirm-bar {
+  animation: rise 360ms var(--ease-out) both;
+}
+
+.summary {
+  font-size: 0.9375rem;
+  color: var(--muted);
+  text-wrap: balance;
+}
+
+.summary.is-ready {
+  color: var(--accent-deep);
+  font-weight: 500;
+  animation: rise 260ms var(--ease-out);
+}
+
+.confirm-bar .btn {
+  inline-size: 100%;
+}
+
+@media (min-width: 40rem) {
+  .confirm-bar {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: var(--space-5);
+  }
+
+  .confirm-bar .btn {
+    inline-size: auto;
+    min-inline-size: 11rem;
+  }
+}
+
+/* On wider screens the send stage is the last panel of the page. */
+@media (min-width: 40rem) {
+  .confirm-bar {
+    position: static;
+    margin-inline: 0;
+    padding: var(--space-5);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+  }
+}
+
+/* ---------- Confirmation ---------- */
+
+.ticket {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.ticket-when {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.ticket-when p {
+  display: grid;
+}
+
+.ticket-day {
+  color: var(--muted);
+}
+
+.ticket-time {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.lead {
+  font-size: 1.1875rem;
+  line-height: 1.5;
+  max-inline-size: 30ch;
+  text-wrap: pretty;
+}
+
+.time {
+  font-weight: 700;
+}
+
+.details {
+  border-block-start: 1px solid var(--line);
+}
+
+.details > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-block: var(--space-3);
+}
+
+.details > div + div {
+  border-block-start: 1px solid var(--line);
+}
+
+.details > div:last-child {
+  padding-block-end: 0;
+}
+
+.details dt {
+  color: var(--muted);
+}
+
+.details dd {
+  font-weight: 500;
+}
+
+.aside {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+}
+
+.aside p:not(.lead) {
+  color: var(--muted);
+  max-inline-size: 44ch;
+}
+
+.back {
+  font-size: 0.9375rem;
+  text-align: center;
+}
+
+/* SMS code */
+
+.code-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-block-end: var(--space-4);
+}
+
+.code-title + .notice {
+  margin-block-end: var(--space-4);
+}
+
+input.code-input {
+  min-block-size: 4rem;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: 0.35em;
+  text-align: center;
+}
+
+.aside .row-actions {
+  flex-wrap: wrap;
+}
+
+.receipt .fields .btn-primary {
+  justify-self: start;
+}
+
+.login .btn-primary {
+  justify-self: start;
+  min-inline-size: 9rem;
+}
+
+/* ---------- Notices ---------- */
+
+.notice {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+  font-weight: 500;
+  animation: rise 260ms var(--ease-out);
+}
+
+.notice.is-problem {
+  background: var(--danger-soft);
+  color: var(--danger-deep);
+}
+
+/* ---------- Barber pages ---------- */
+
+.barber main {
+  inline-size: min(100% - 2.5rem, 46rem);
+  display: grid;
+  gap: var(--space-4);
+  padding-block: var(--space-5) var(--space-7);
+}
+
+.barber h1 {
+  font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.25rem);
+}
+
+.barber section {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.barber .panel {
+  animation: rise 420ms var(--ease-out) both;
+}
+
+.section-help {
+  color: var(--muted);
+  max-inline-size: 60ch;
+}
+
+.barber-bar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--z-sticky);
+  background: var(--masthead);
+  color: var(--on-accent);
+}
+
+.barber-bar :focus-visible {
+  outline-color: var(--on-dark-accent);
+}
+
+.barber-bar-row,
+.tabs {
+  inline-size: min(100% - 2.5rem, 46rem);
+  margin-inline: auto;
+}
+
+.barber-bar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block-start: var(--space-2);
+}
+
+.barber-bar .shop {
+  font-size: 1.1875rem;
+  font-weight: 600;
+}
+
+.barber-bar .btn-quiet {
+  color: var(--on-dark-muted);
+}
+
+.barber-bar .btn-quiet:hover {
+  background: oklch(1 0 0 / 0.12);
+  color: var(--on-accent);
+}
+
+.tabs {
+  display: flex;
+  gap: var(--space-5);
+}
+
+.tabs a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 3rem;
+  border-block-end: 3px solid transparent;
+  color: var(--on-dark-muted);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+}
+
+.tabs .icon {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+
+.tabs a:hover {
+  color: var(--on-accent);
+}
+
+.tabs a[aria-current="page"] {
+  color: var(--on-dark-accent);
+  border-block-end-color: var(--on-dark-accent);
+}
+
+.tabs .list-dot:nth-of-type(2) {
+  animation-delay: 0.2s;
+}
+
+.tabs .list-dot:nth-of-type(3) {
+  animation-delay: 0.4s;
+}
+
+/* Agenda */
+
+.agenda-day h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-3);
+}
+
+.tag {
+  padding: 0 var(--space-3);
+  border-radius: 999px;
+  background: var(--on-dark-accent);
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.count {
+  margin-inline-start: auto;
+  font-family: "Plex Hebrew", system-ui, sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.agenda li {
+  display: grid;
+  grid-template-columns: 4.75rem 1fr;
+  gap: var(--space-2) var(--space-4);
+  align-items: center;
+  padding-block: var(--space-3);
+}
+
+.agenda li + li {
+  border-block-start: 1px solid var(--line);
+}
+
+.when {
+  display: grid;
+}
+
+.when .time {
+  font-size: 1.5rem;
+  line-height: 1.15;
+  color: var(--accent);
+}
+
+.until,
+.who-service {
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.who {
+  display: grid;
+  min-inline-size: 0;
+}
+
+.who-name {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.row-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: var(--space-2);
+}
+
+@media (min-width: 40rem) {
+  .agenda li {
+    grid-template-columns: 4.75rem 1fr auto;
+  }
+
+  .row-actions {
+    grid-column: auto;
+  }
+}
+
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  padding-block: var(--space-6);
+  color: var(--muted);
+  text-align: center;
+}
+
+.empty-title {
+  font-size: 1.3125rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Weekly hours */
+
+.week {
+  display: grid;
+}
+
+.week-day {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+  padding-block: var(--space-4);
+  border-block-end: 1px solid var(--line);
+}
+
+/* A legend cannot be a grid item, so it is floated into the first column. */
+.week-day legend {
+  float: inline-start;
+  padding: 0;
+  font-weight: 700;
+}
+
+.week-times {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: var(--space-3) var(--space-5);
+}
+
+/* A closed day shows only its name and switch. The saved hours come back when it is reopened. */
+.week-day:has(.switch input:not(:checked)) .week-times {
+  display: none;
+}
+
+.week-day:has(.switch input:not(:checked)) legend {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-1) var(--space-3);
+}
+
+.pair-title {
+  grid-column: 1 / -1;
+  color: var(--muted);
+}
+
+.pair label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.pair label span {
+  flex: none;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 2.75rem;
+  cursor: pointer;
+}
+
+.switch input {
+  position: absolute;
+  opacity: 0;
+  inline-size: 1px;
+  block-size: 1px;
+}
+
+.switch-track {
+  position: relative;
+  inline-size: 2.75rem;
+  block-size: 1.625rem;
+  border-radius: 1rem;
+  background: var(--line-strong);
+  transition: background-color 160ms var(--ease-out);
+}
+
+.switch-track::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 3px;
+  inset-inline-start: 3px;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  border-radius: 50%;
+  background: var(--surface);
+  transition: transform 160ms var(--ease-out);
+}
+
+.switch input:checked + .switch-track {
+  background: var(--accent);
+}
+
+.switch input:checked + .switch-track::after {
+  transform: translateX(-1.125rem);
+}
+
+.switch input:focus-visible + .switch-track {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.switch-label {
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.form-end {
+  padding-block-start: var(--space-4);
+}
+
+.inline-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-3);
+}
+
+.inline-form .field {
+  flex: 1 1 12rem;
+  max-inline-size: 16rem;
+}
+
+.inline-form .btn {
+  min-block-size: 3rem;
+}
+
+.plain-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: var(--space-2);
+}
+
+.plain-list li + li {
+  border-block-start: 1px solid var(--line);
+}
+
+/* Services editor */
+
+.service-rows li {
+  padding-block: var(--space-4);
+}
+
+.service-rows li + li {
+  border-block-start: 1px solid var(--line);
+}
+
+/* Phone: name on its own line, then minutes and price side by side, then the buttons. */
+.service-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: var(--space-3);
+}
+
+.field-grow,
+.service-actions {
+  grid-column: 1 / -1;
+}
+
+.service-actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.service-actions .btn {
+  min-block-size: 3rem;
+}
+
+@media (min-width: 40rem) {
+  .service-form {
+    grid-template-columns: 1fr 5.5rem 6.5rem auto;
+  }
+
+  .field-grow,
+  .service-actions {
+    grid-column: auto;
+  }
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  padding: var(--space-6) 1.25rem calc(var(--space-6) + env(safe-area-inset-bottom));
+  text-align: center;
+}
+
+.logo {
+  inline-size: 7.5rem;
+  block-size: 7.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 3px var(--surface), 0 10px 28px oklch(0.3 0.1 265 / 0.22);
+}
+
+.powered {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+}
+
+.powered strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* ---------- Dialog ---------- */
+
+.dialog {
+  inline-size: min(100% - 2.5rem, 24rem);
+  padding: var(--space-5);
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 18px 50px oklch(0.2 0.012 250 / 0.3);
+}
+
+.dialog[open] {
+  animation: dialog-in 220ms var(--ease-out);
+}
+
+.dialog::backdrop {
+  background: oklch(0.2 0.012 250 / 0.5);
+}
+
+.dialog p {
+  font-size: 1.125rem;
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-block-start: var(--space-5);
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+
+/* Everything lands on its final frame at once, and nothing loops. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .clipping {
+    animation: none !important;
+  }
+
+  .btn:active:not(:disabled),
+  .service:active,
+  .day:not(.is-closed):active,
+  .slot:active {
+    transform: none;
+  }
+}

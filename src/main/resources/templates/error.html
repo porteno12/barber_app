@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${status == 404} ? 'העמוד לא נמצא' : 'משהו השתבש'">משהו השתבש</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="customer">
+
+<header class="hero">
+    <div class="hero-text">
+        <h1 th:text="${status == 404} ? 'העמוד לא נמצא' : 'משהו השתבש'">משהו השתבש</h1>
+    </div>
+</header>
+
+<main class="receipt">
+    <section class="panel aside">
+        <p class="lead" th:if="${status == 404}">הכתובת לא מובילה לשום תור. אם קיבלתם קישור, בדקו שהוא הועתק במלואו.</p>
+        <p class="lead" th:unless="${status == 404}">לא הצלחנו להשלים את הפעולה. נסו שוב בעוד רגע.</p>
+        <a class="btn btn-primary" th:href="@{/}">לקביעת תור</a>
+    </section>
+</main>
+
+<footer th:replace="~{layout :: footer}"></footer>
+
+</body>
+</html>

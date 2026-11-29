@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head(${a.active()} ? 'התור נקבע' : 'התור בוטל')}"></head>
+<body class="customer">
+
+<header class="hero">
+    <div class="hero-text">
+        <p th:replace="~{layout :: brand}"></p>
+        <h1 th:text="${a.active()} ? 'התור נקבע' : 'התור בוטל'">התור נקבע</h1>
+        <p class="hero-sub" th:if="${a.active()}">
+            <span th:text="${a.customerName()}">דני</span>, מחכים לך.
+        </p>
+    </div>
+    <th:block th:if="${a.active()}"><svg th:replace="~{fragments/art :: done}"></svg></th:block>
+</header>
+
+<main class="receipt">
+    <th:block th:if="${a.active()}">
+        <section class="panel ticket" aria-label="פרטי התור">
+            <div class="ticket-when">
+                <span class="tile"><svg th:replace="~{fragments/icons :: calendar}"></svg></span>
+                <p>
+                    <span class="ticket-day" th:text="${dayText}">יום שלישי, 1 בדצמבר</span>
+                    <strong class="ticket-time" th:text="${@he.time(a.start())}">14:30</strong>
+                </p>
+            </div>
+            <dl class="details">
+                <div>
+                    <dt>שירות</dt>
+                    <dd th:text="${a.serviceName()}">תספורת</dd>
+                </div>
+                <div>
+                    <dt>משך</dt>
+                    <dd th:text="|${a.durationMinutes()} דקות|">30 דקות</dd>
+                </div>
+                <div>
+                    <dt>מחיר</dt>
+                    <dd th:text="|₪${a.price()}|">₪70</dd>
+                </div>
+                <div>
+                    <dt>טלפון</dt>
+                    <dd dir="ltr" th:text="${@he.phone(a.phone())}">050-1234567</dd>
+                </div>
+            </dl>
+        </section>
+
+        <section class="panel aside" aria-labelledby="change-title" th:if="${canCancel}">
+            <h2 id="change-title">לא מסתדר בסוף?</h2>
+            <p>שמרו את כתובת העמוד הזה. רק דרכה אפשר לבטל את התור, והשעה תתפנה ללקוח אחר.</p>
+            <form method="post" data-confirm="לבטל את התור?" data-yes="כן, לבטל" data-no="להשאיר את התור"
+                  th:action="@{/booking/{date}/{id}/cancel(date=${a.date()},id=${a.id()})}">
+                <input type="hidden" name="t" th:value="${token}">
+                <button type="submit" class="btn btn-ghost-danger">ביטול התור</button>
+            </form>
+        </section>
+    </th:block>
+
+    <th:block th:unless="${a.active()}">
+        <section class="panel aside">
+            <p class="lead">
+                התור ל<span th:text="${dayText}">יום שלישי, 1 בדצמבר</span>
+                בשעה <strong class="time" th:text="${@he.time(a.start())}">14:30</strong> בוטל, והשעה התפנתה.
+            </p>
+            <a class="btn btn-primary" th:href="@{/}">
+                <span>קביעת תור חדש</span>
+                <svg th:replace="~{fragments/icons :: arrow}"></svg>
+            </a>
+        </section>
+    </th:block>
+</main>
+
+<footer th:replace="~{layout :: footer}"></footer>
+
+<th:block th:replace="~{layout :: confirmDialog}"></th:block>
+</body>
+</html>

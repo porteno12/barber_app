@@ -1,0 +1,38 @@
+app:
+  shop-name: "Tree House Barber"
+  # auto = Firebase when both firebase values below are set, otherwise in-memory (data is lost on restart)
+  storage: auto
+  timezone: Asia/Jerusalem
+  barber:
+    pin: ${BARBER_PIN:1234}
+  firebase:
+    # Path to the service account key file, and the Realtime Database URL
+    credentials-path: ${FIREBASE_CREDENTIALS:}
+    database-url: ${FIREBASE_DATABASE_URL:}
+  notifications:
+    # sms | whatsapp
+    channel: sms
+    twilio-account-sid: ${TWILIO_ACCOUNT_SID:}
+    twilio-auth-token: ${TWILIO_AUTH_TOKEN:}
+    from: ${TWILIO_FROM:}
+    barber-phone: ${BARBER_PHONE:}
+
+spring:
+  web:
+    resources:
+      chain:
+        strategy:
+          content:
+            # Each CSS/JS/font link carries a fingerprint of the file, so a browser never keeps
+            # running an old script after the app is updated.
+            enabled: true
+            paths: /**
+
+server:
+  servlet:
+    session:
+      timeout: 12h
+      tracking-modes: cookie
+      cookie:
+        http-only: true
+        same-site: lax

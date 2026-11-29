@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" xmlns:th="http://www.thymeleaf.org">
+
+<head th:fragment="head(title)">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="referrer" content="no-referrer">
+    <meta name="theme-color" content="#0d1024">
+    <title th:text="|${title} · ${shopName}|">המספרה</title>
+    <link rel="preload" th:href="@{/fonts/plex-hebrew-400.woff2}" as="font" type="font/woff2" crossorigin>
+    <link rel="icon" th:href="@{/img/logo.jpg}">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+
+<body>
+
+<!-- Top bar of the barber's pages -->
+<header th:fragment="barberBar(tab)" class="barber-bar">
+    <div class="barber-bar-row">
+        <p th:replace="~{layout :: brand}"></p>
+        <form method="post" th:action="@{/barber/logout}">
+            <button type="submit" class="btn btn-quiet">יציאה</button>
+        </form>
+    </div>
+    <nav class="tabs" aria-label="ניהול">
+        <a th:href="@{/barber}" th:attr="aria-current=${tab == 'agenda'} ? 'page'">
+            <svg th:replace="~{fragments/icons :: list}"></svg><span>תורים</span></a>
+        <a th:href="@{/barber/hours}" th:attr="aria-current=${tab == 'hours'} ? 'page'">
+            <svg th:replace="~{fragments/icons :: clock}"></svg><span>שעות</span></a>
+        <a th:href="@{/barber/services}" th:attr="aria-current=${tab == 'services'} ? 'page'">
+            <svg th:replace="~{fragments/icons :: scissors}"></svg><span>שירותים</span></a>
+    </nav>
+</header>
+
+<!-- The shop's name -->
+<p th:fragment="brand" class="shop">
+    <span th:text="${shopName}">Tree House Barber</span>
+</p>
+
+<!-- Foot of every page: the logo and who built the site -->
+<footer th:fragment="footer" class="site-footer">
+    <img class="logo" th:src="@{/img/logo.jpg}" th:alt="${shopName}" width="352" height="352" loading="lazy">
+    <p class="powered" dir="ltr">Powered by <strong>poreteno12</strong></p>
+</footer>
+
+<!-- Result of the last action -->
+<th:block th:fragment="notices">
+    <p class="notice" role="status" th:if="${saved}" th:text="${saved}">נשמר.</p>
+    <p class="notice is-problem" role="alert" th:if="${problem}" th:text="${problem}">בעיה.</p>
+</th:block>
+
+<!-- Shared "are you sure" dialog. Forms with data-confirm="question" use it. -->
+<th:block th:fragment="confirmDialog">
+    <dialog id="confirm" class="dialog" aria-labelledby="confirm-text">
+        <form method="dialog">
+            <p id="confirm-text" data-text>לבטל?</p>
+            <div class="dialog-actions">
+                <button type="submit" value="no" class="btn btn-ghost" data-no>לא</button>
+                <button type="submit" value="yes" class="btn btn-danger" data-yes>כן</button>
+            </div>
+        </form>
+    </dialog>
+    <script th:src="@{/js/confirm.js}" defer></script>
+</th:block>
+
+</body>
+</html>

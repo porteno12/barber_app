@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('אישור התור')}"></head>
+<body class="customer">
+
+<header class="hero">
+    <div class="hero-text">
+        <p th:replace="~{layout :: brand}"></p>
+        <h1>עוד רגע וזה שלכם</h1>
+        <p class="hero-sub">התור ייקבע רק אחרי הקלדת הקוד.</p>
+    </div>
+    <svg th:replace="~{fragments/art :: pole}"></svg>
+</header>
+
+<main class="receipt">
+    <section class="panel ticket" aria-label="התור שמחכה לאישור">
+        <div class="ticket-when">
+            <span class="tile"><svg th:replace="~{fragments/icons :: calendar}"></svg></span>
+            <p>
+                <span class="ticket-day" th:text="|${p.serviceName()}, ${dayText}|">תספורת, יום שלישי, 1 בדצמבר</span>
+                <strong class="ticket-time" th:text="${@he.time(p.time())}">14:30</strong>
+            </p>
+        </div>
+    </section>
+
+    <section class="panel" aria-labelledby="code-title">
+        <h2 id="code-title" class="code-title">
+            <span class="tile"><svg th:replace="~{fragments/icons :: phone}"></svg></span>
+            הקוד שקיבלתם ב-SMS
+        </h2>
+        <th:block th:replace="~{layout :: notices}"></th:block>
+
+        <form id="verify" method="post" th:action="@{/verify/{id}(id=${p.id()})}" class="fields">
+            <div class="field">
+                <label for="code">
+                    קוד בן 6 ספרות, נשלח אל <span dir="ltr" th:text="${maskedPhone}">050-•••4567</span>
+                </label>
+                <input id="code" name="code" class="code-input" type="text" inputmode="numeric" dir="ltr"
+                       autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" required autofocus
+                       aria-describedby="code-help">
+                <p class="field-help" id="code-help"
+                   th:text="${p.minutesLeft() == 1} ? 'השעה שמורה לכם לעוד דקה.' : |השעה שמורה לכם לעוד ${p.minutesLeft()} דקות.|">
+                    השעה שמורה לכם לעוד 10 דקות.</p>
+            </div>
+            <button type="submit" class="btn btn-primary" data-busy-text="קובעים את התור…">
+                <span data-label>אישור וקביעת התור</span>
+                <svg th:replace="~{fragments/icons :: arrow}"></svg>
+            </button>
+        </form>
+    </section>
+
+    <section class="panel aside" aria-label="לא הגיע קוד?">
+        <p>לא הגיע קוד? בדקו שהמספר נכון, או בקשו קוד חדש.</p>
+        <div class="row-actions">
+            <form method="post" th:action="@{/verify/{id}/resend(id=${p.id()})}" th:if="${p.canResend()}">
+                <button type="submit" class="btn btn-ghost">שליחת קוד חדש</button>
+            </form>
+            <a class="btn btn-quiet" th:href="@{/}">שינוי המספר או השעה</a>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{layout :: footer}"></footer>
+
+<script th:src="@{/js/verify.js}" defer></script>
+</body>
+</html>

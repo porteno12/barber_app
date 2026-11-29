@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('תורים')}"></head>
+<body class="barber">
+
+<header th:replace="~{layout :: barberBar(${tab})}"></header>
+
+<main>
+    <h1>תורים קרובים</h1>
+    <th:block th:replace="~{layout :: notices}"></th:block>
+
+    <div class="panel empty" th:if="${byDay.isEmpty()}">
+        <p class="empty-title">אין תורים קרובים</p>
+        <p>כשלקוח יקבע תור, הוא יופיע כאן ותישלח אליכם הודעה.</p>
+        <p><a th:href="@{/}">לעמוד שהלקוחות רואים</a></p>
+    </div>
+
+    <section class="panel agenda-day" th:each="entry : ${byDay}" th:with="date=${entry.key},list=${entry.value}">
+        <h2>
+            <span th:if="${date == today}" class="tag">היום</span>
+            <span th:text="${@he.full(date)}">יום שלישי, 1 בדצמבר</span>
+            <span class="count" th:text="${list.size() == 1} ? 'תור אחד' : |${list.size()} תורים|">3 תורים</span>
+        </h2>
+        <ul class="agenda">
+            <li th:each="a : ${list}" th:with="phone=${@he.phone(a.phone())},start=${@he.time(a.start())}">
+                <p class="when">
+                    <span class="time" th:text="${start}">14:30</span>
+                    <span class="until" th:text="|עד ${@he.time(a.end())}|">עד 15:00</span>
+                </p>
+                <p class="who">
+                    <span class="who-name" th:text="${a.customerName()}">דני</span>
+                    <span class="who-service" th:text="|${a.serviceName()}, ₪${a.price()}|">תספורת, ₪70</span>
+                </p>
+                <div class="row-actions">
+                    <a class="btn btn-call" th:href="|tel:${a.phone()}|"
+                       th:attr="aria-label=|חיוג אל ${a.customerName()}, ${phone}|">
+                        <svg th:replace="~{fragments/icons :: phone}"></svg>
+                        <span dir="ltr" th:text="${phone}">050-1234567</span>
+                    </a>
+                    <form method="post" th:action="@{/barber/appointments/cancel}"
+                          th:attr="data-confirm=|לבטל את התור של ${a.customerName()} בשעה ${start}? הלקוח לא מקבל הודעה אוטומטית.|"
+                          data-yes="כן, לבטל" data-no="להשאיר">
+                        <input type="hidden" name="date" th:value="${a.date()}">
+                        <input type="hidden" name="id" th:value="${a.id()}">
+                        <button type="submit" class="btn btn-ghost-danger">ביטול</button>
+                    </form>
+                </div>
+            </li>
+        </ul>
+    </section>
+</main>
+
+<footer th:replace="~{layout :: footer}"></footer>
+
+<th:block th:replace="~{layout :: confirmDialog}"></th:block>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div th:fragment="slots" class="slots-wrap">
+    <p class="hint" th:if="${#lists.isEmpty(slotGroups)}">אין שעות פנויות ביום הזה. נסו יום אחר.</p>
+    <div class="slot-group" role="radiogroup" th:each="g : ${slotGroups}" th:attr="aria-label=${g.label()}">
+        <p class="slot-group-title">
+            <th:block th:if="${g.icon() == 'sun'}"><svg th:replace="~{fragments/icons :: sun}"></svg></th:block>
+            <th:block th:if="${g.icon() == 'moon'}"><svg th:replace="~{fragments/icons :: moon}"></svg></th:block>
+            <span th:text="${g.label()}">בוקר</span>
+        </p>
+        <div class="slots">
+            <label class="slot" th:each="t : ${g.times()}">
+                <input type="radio" name="time" th:value="${t}" th:checked="${t == selectedTime}">
+                <span th:text="${t}">09:00</span>
+            </label>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

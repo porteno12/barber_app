@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('שעות פעילות')}"></head>
+<body class="barber">
+
+<header th:replace="~{layout :: barberBar(${tab})}"></header>
+
+<main>
+    <h1>שעות פעילות</h1>
+    <th:block th:replace="~{layout :: notices}"></th:block>
+
+    <section class="panel" aria-labelledby="weekly-title">
+        <h2 id="weekly-title">שבוע רגיל</h2>
+        <p class="section-help">לקוחות יכולים לקבוע תור רק בשעות האלה. הפסקה היא רשות.</p>
+
+        <form method="post" th:action="@{/barber/hours}" class="week">
+            <fieldset class="week-day" th:each="row : ${rows}" th:with="key=${row.key.name()},d=${row.value}">
+                <legend th:text="${@he.dayName(row.key)}">יום ראשון</legend>
+
+                <label class="switch">
+                    <input type="checkbox" th:name="|open_${key}|" th:checked="${d.open()}">
+                    <span class="switch-track" aria-hidden="true"></span>
+                    <span class="switch-label">פתוח</span>
+                </label>
+
+                <div class="week-times">
+                    <div class="pair">
+                        <span class="pair-title">עבודה</span>
+                        <label><span>מ-</span>
+                            <input type="time" step="300" th:name="|start_${key}|" th:value="${@he.time(d.start())}">
+                        </label>
+                        <label><span>עד</span>
+                            <input type="time" step="300" th:name="|end_${key}|" th:value="${@he.time(d.end())}">
+                        </label>
+                    </div>
+                    <div class="pair">
+                        <span class="pair-title">הפסקה</span>
+                        <label><span>מ-</span>
+                            <input type="time" step="300" th:name="|breakStart_${key}|"
+                                   th:value="${@he.time(d.breakStart())}">
+                        </label>
+                        <label><span>עד</span>
+                            <input type="time" step="300" th:name="|breakEnd_${key}|"
+                                   th:value="${@he.time(d.breakEnd())}">
+                        </label>
+                    </div>
+                </div>
+            </fieldset>
+
+            <div class="form-end">
+                <button type="submit" class="btn btn-primary">שמירת השעות</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="panel" aria-labelledby="closed-title">
+        <h2 id="closed-title">ימים סגורים</h2>
+        <p class="section-help">חג, חופשה או יום מחלה. היום ייסגר להזמנות חדשות, ותורים שכבר נקבעו בו נשארים.</p>
+
+        <form method="post" th:action="@{/barber/closed-dates}" class="inline-form">
+            <div class="field">
+                <label for="closed-date">תאריך</label>
+                <input id="closed-date" name="date" type="date" required th:min="${today}">
+            </div>
+            <button type="submit" class="btn btn-secondary">סגירת היום</button>
+        </form>
+
+        <p class="hint" th:if="${closedDates.isEmpty()}">אין ימים סגורים בהמשך.</p>
+        <ul class="plain-list" th:unless="${closedDates.isEmpty()}">
+            <li th:each="date : ${closedDates}" th:with="dateLabel=${@he.full(date)}">
+                <span th:text="|${dateLabel} ${date.getYear()}|">יום שלישי, 1 בדצמבר 2026</span>
+                <form method="post" th:action="@{/barber/closed-dates/delete}">
+                    <input type="hidden" name="date" th:value="${date}">
+                    <button type="submit" class="btn btn-ghost"
+                            th:attr="aria-label=|פתיחת ${dateLabel} מחדש|">פתיחה מחדש</button>
+                </form>
+            </li>
+        </ul>
+    </section>
+</main>
+
+<footer th:replace="~{layout :: footer}"></footer>
+
+</body>
+</html>

@@ -1,0 +1,12 @@
+target/
+.idea/
+.vscode/
+*.iml
+.DS_Store
+
+# Firebase service account keys and local secrets must never be committed
+*serviceAccount*.json
+*service-account*.json
+*firebase-adminsdk*.json
+secrets/
+.env

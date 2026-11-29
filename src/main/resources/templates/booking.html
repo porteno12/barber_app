@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('קביעת תור')}"></head>
+<body class="customer">
+
+<header class="hero">
+    <div class="hero-text">
+        <p th:replace="~{layout :: brand}"></p>
+        <h1>קביעת תור</h1>
+        <p class="hero-sub">התור הבא שלכם, בכמה לחיצות.</p>
+        <ol class="progress" aria-hidden="true">
+            <li>שירות</li>
+            <li>יום</li>
+            <li>שעה</li>
+            <li>פרטים</li>
+        </ol>
+    </div>
+    <svg th:replace="~{fragments/art :: pole}"></svg>
+</header>
+
+<main>
+    <form id="booking" class="booking" method="post" th:action="@{/book}" novalidate
+          th:attr="data-slots-url=@{/slots}">
+
+        <section class="step panel" data-step="service" aria-labelledby="step-service">
+            <h2 id="step-service">
+                <span class="tile"><svg th:replace="~{fragments/icons :: scissors}"></svg></span>
+                מה עושים?
+            </h2>
+            <div class="services" role="radiogroup" aria-labelledby="step-service">
+                <label class="service" th:each="s : ${services}"
+                       th:with="beard=${#strings.contains(s.name(), 'זקן')}">
+                    <input type="radio" name="serviceId" th:value="${s.id()}"
+                           th:checked="${s.id() == form.serviceId}" th:attr="data-label=${s.name()}">
+                    <span class="service-icon">
+                        <th:block th:if="${beard}"><svg th:replace="~{fragments/icons :: mustache}"></svg></th:block>
+                        <th:block th:unless="${beard}"><svg th:replace="~{fragments/icons :: scissors}"></svg></th:block>
+                    </span>
+                    <span class="service-name" th:text="${s.name()}">תספורת</span>
+                    <span class="service-meta">
+                        <span class="chip" th:text="|${s.durationMinutes()} דק׳|">30 דק׳</span>
+                        <span class="price" th:text="|₪${s.price()}|">₪70</span>
+                    </span>
+                </label>
+            </div>
+            <p class="field-error" data-error-for="service" role="alert"
+               th:hidden="${!errors.containsKey('service')}" th:text="${errors.get('service')}"></p>
+        </section>
+
+        <section class="step panel" data-step="day" aria-labelledby="step-day">
+            <h2 id="step-day">
+                <span class="tile"><svg th:replace="~{fragments/icons :: calendar}"></svg></span>
+                באיזה יום?
+            </h2>
+            <div class="days" role="radiogroup" aria-labelledby="step-day">
+                <label class="day" th:each="d : ${days}" th:classappend="${!d.open()} ? 'is-closed'"
+                       th:with="dayLabel=${@he.full(d.date())}">
+                    <input type="radio" name="date" th:value="${d.date()}" th:disabled="${!d.open()}"
+                           th:checked="${#strings.toString(d.date()) == form.date}"
+                           th:attr="data-label=${dayLabel},aria-label=${d.open()} ? ${dayLabel} : |${dayLabel}, סגור|">
+                    <span class="day-week" th:text="${d.today()} ? 'היום' : ${@he.letter(d.date())}">א׳</span>
+                    <span class="day-num" th:text="${d.date().getDayOfMonth()}">1</span>
+                    <span class="day-month" th:text="${d.open()} ? ${@he.monthShort(d.date())} : 'סגור'">דצמ׳</span>
+                </label>
+            </div>
+            <p class="field-error" data-error-for="date" role="alert"
+               th:hidden="${!errors.containsKey('date')}" th:text="${errors.get('date')}"></p>
+        </section>
+
+        <section class="step panel" data-step="time" aria-labelledby="step-time">
+            <h2 id="step-time">
+                <span class="tile"><svg th:replace="~{fragments/icons :: clock}"></svg></span>
+                באיזו שעה?
+            </h2>
+            <div id="slots" class="slots-host" aria-live="polite">
+                <p class="hint" th:unless="${slotsLoaded}">בחרו יום, והשעות הפנויות יופיעו כאן.</p>
+                <th:block th:if="${slotsLoaded}">
+                    <div th:replace="~{fragments/slots :: slots}"></div>
+                </th:block>
+            </div>
+            <p class="field-error" data-error-for="time" role="alert"
+               th:hidden="${!errors.containsKey('time')}" th:text="${errors.get('time')}"></p>
+        </section>
+
+        <section class="step panel" data-step="details" aria-labelledby="step-details">
+            <h2 id="step-details">
+                <span class="tile"><svg th:replace="~{fragments/icons :: person}"></svg></span>
+                על שם מי?
+            </h2>
+            <div class="fields">
+                <div class="field">
+                    <label for="name">שם</label>
+                    <input id="name" name="name" type="text" placeholder=" " autocomplete="name" maxlength="40"
+                           th:value="${form.name}" aria-describedby="name-error"
+                           th:attr="aria-invalid=${errors.containsKey('name')} ? 'true'">
+                    <p class="field-error" id="name-error" data-error-for="name"
+                       th:hidden="${!errors.containsKey('name')}" th:text="${errors.get('name')}"></p>
+                </div>
+                <div class="field">
+                    <label for="phone">טלפון נייד</label>
+                    <input id="phone" name="phone" type="tel" placeholder=" " inputmode="tel" autocomplete="tel" dir="ltr"
+                           maxlength="16" th:value="${form.phone}" aria-describedby="phone-help phone-error"
+                           th:attr="aria-invalid=${errors.containsKey('phone')} ? 'true'">
+                    <p class="field-help" id="phone-help">נשלח למספר הזה קוד ב-SMS. התור נקבע רק אחרי הקלדת הקוד.</p>
+                    <p class="field-error" id="phone-error" data-error-for="phone"
+                       th:hidden="${!errors.containsKey('phone')}" th:text="${errors.get('phone')}"></p>
+                </div>
+            </div>
+        </section>
+
+        <div class="confirm-bar" data-step="send">
+            <p id="summary" class="summary" aria-live="polite">בחרו שירות, יום ושעה</p>
+            <button type="submit" class="btn btn-primary" data-busy-text="שולחים קוד…">
+                <span data-label>שליחת קוד אישור</span>
+                <svg th:replace="~{fragments/icons :: arrow}"></svg>
+            </button>
+        </div>
+    </form>
+</main>
+
+<footer th:replace="~{layout :: footer}"></footer>
+
+<script th:src="@{/js/booking.js}" defer></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('התור לא נקבע')}"></head>
+<body class="customer">
+
+<header class="hero">
+    <div class="hero-text">
+        <p th:replace="~{layout :: brand}"></p>
+        <h1>התור לא נקבע</h1>
+    </div>
+</header>
+
+<main class="receipt">
+    <section class="panel aside">
+        <p class="lead" th:if="${reason}" th:text="${reason}">השעה נתפסה.</p>
+        <p class="lead" th:unless="${reason}">הזמן לאישור עבר או שהקוד הוקלד שגוי יותר מדי פעמים, והשעה שוחררה.</p>
+        <a class="btn btn-primary" th:href="@{/}">
+            <span>לבחור שעה מחדש</span>
+            <svg th:replace="~{fragments/icons :: arrow}"></svg>
+        </a>
+    </section>
+</main>
+
+<footer th:replace="~{layout :: footer}"></footer>
+
+</body>
+</html>

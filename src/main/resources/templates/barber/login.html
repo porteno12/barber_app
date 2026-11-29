@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('כניסת הספר')}"></head>
+<body class="customer">
+
+<header class="hero">
+    <div class="hero-text">
+        <p th:replace="~{layout :: brand}"></p>
+        <h1>כניסת הספר</h1>
+    </div>
+    <svg th:replace="~{fragments/art :: pole}"></svg>
+</header>
+
+<main class="login">
+    <section class="panel">
+        <p class="notice is-problem" role="alert" th:if="${lockedMinutes > 0}"
+           th:text="|יותר מדי ניסיונות. אפשר לנסות שוב בעוד ${lockedMinutes} דקות.|">נעול.</p>
+        <p class="notice is-problem" role="alert" th:if="${wrong != null and lockedMinutes == 0}">הקוד לא נכון. נסו שוב.</p>
+
+        <form method="post" th:action="@{/barber/login}" class="fields">
+            <div class="field">
+                <label for="pin">
+                    <span class="tile tile-small"><svg th:replace="~{fragments/icons :: lock}"></svg></span>
+                    קוד כניסה
+                </label>
+                <input id="pin" name="pin" type="password" inputmode="numeric" autocomplete="current-password"
+                       dir="ltr" required autofocus th:disabled="${lockedMinutes > 0}">
+            </div>
+            <button type="submit" class="btn btn-primary" th:disabled="${lockedMinutes > 0}">
+                <span>כניסה</span>
+                <svg th:replace="~{fragments/icons :: arrow}"></svg>
+            </button>
+        </form>
+    </section>
+
+    <p class="back"><a th:href="@{/}">לעמוד קביעת התורים</a></p>
+</main>
+
+<footer th:replace="~{layout :: footer}"></footer>
+
+</body>
+</html>
